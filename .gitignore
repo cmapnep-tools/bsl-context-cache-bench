@@ -1,0 +1,37 @@
+# Allow only reviewed inputs; explicitly review new paths in later stages.
+# v1b/ is narrowed to exact reviewed files, not a broad directory allowlist.
+/*
+!/.gitattributes
+!/.gitignore
+!/COPYING
+!/LICENSE
+!/NOTICE.md
+!/README.md
+!/prepare.py
+!/inputs.lock.json
+!/value.patch
+!/model_v1b.py
+!/bench.py
+!/v1b/
+/v1b/*
+!/v1b/Transform.java
+!/v1b/common-model.patch
+!/v1b/com/
+/v1b/com/*
+!/v1b/com/github/
+/v1b/com/github/*
+!/v1b/com/github/_1c_syntax/
+/v1b/com/github/_1c_syntax/*
+!/v1b/com/github/_1c_syntax/bsl/
+/v1b/com/github/_1c_syntax/bsl/*
+!/v1b/com/github/_1c_syntax/bsl/context/
+/v1b/com/github/_1c_syntax/bsl/context/*
+!/v1b/com/github/_1c_syntax/bsl/context/platform/
+/v1b/com/github/_1c_syntax/bsl/context/platform/*
+!/v1b/com/github/_1c_syntax/bsl/context/platform/Graph.java
+!/v1b/com/github/_1c_syntax/bsl/context/platform/GraphOrderCheck.java
+!/v1b/com/github/_1c_syntax/bsl/context/platform/PairBench.java
+!/v1b/com/github/_1c_syntax/bsl/context/platform/PrelinkSnapshotCodec.java
+!/v1b/com/github/_1c_syntax/bsl/context/platform/PrelinkSnapshotWire.java
+!/results.csv
+!/summarize.py

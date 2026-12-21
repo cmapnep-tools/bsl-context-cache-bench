@@ -1,0 +1,49 @@
+{
+  "source": {
+    "version": "0.10.2",
+    "commit": "143c78492f380e69ec94b63935eeac08e8b9c8aa",
+    "sha256": "a8a6898bdf77dac90bdf3dad21db6f51e1f0900c922bc866c52522c236147ec6"
+  },
+  "patch": {
+    "sha256": "0c52a135b48d91ee85f20464c593f8eeb52374cdcc91cb4bca37d3cca1992c47",
+    "before_sha256": "ad70c990ffc651de3d65cafe0600396e336917bdf6a933156b1594e13bbf5677",
+    "after_sha256": "b7173839bbf95de82c97ece63133e2659f7be31b4c12e88bf4a1d5531a9c1419"
+  },
+  "jars": [
+    {
+      "role": "runtime",
+      "gav": "io.github.1c-syntax:antlr4:0.5.0",
+      "sha256": "a7c20e65431ddf3b1045f112e4ce1ab5db6de5d30b81c7e859ec8b5fdb95246d"
+    },
+    {
+      "role": "runtime",
+      "gav": "org.antlr:antlr4-runtime:4.13.1",
+      "sha256": "54665d2838cc66458343468efc539e454fc95b46a8a04b13c6ac43fc9be63505"
+    },
+    {
+      "role": "runtime",
+      "gav": "io.github.1c-syntax:utils:0.10.2",
+      "sha256": "d3d95695d11d3d6461b0b11fa1e746a1b2376772a57da1e7199d1073f3ba8575"
+    },
+    {
+      "role": "runtime",
+      "gav": "io.github.1c-syntax:bsl-help-toc-parser:0.2.1",
+      "sha256": "7af832cea608dabd0ff0f39b7a4faac982f5429b1915db62e682c1d1f2e0d4a2"
+    },
+    {
+      "role": "runtime",
+      "gav": "org.jsoup:jsoup:1.18.3",
+      "sha256": "5be1ccd3228ae5fd6eed1bd6d827bac2bc65b91c20e9957d16ea65f739f15302"
+    },
+    {
+      "role": "asm",
+      "gav": "org.springframework:spring-core:7.1.0",
+      "sha256": "f4781a7ef0eba4aa520a35d877bef72db7aa64cc7c9fe692d3bb4d1898aa778a"
+    },
+    {
+      "role": "processor",
+      "gav": "org.projectlombok:lombok:1.18.34",
+      "sha256": "c27d6b2aff56241d1b07fcbcc6b183709e6b432c80f7374eeb1d823e86d4b81a"
+    }
+  ]
+}

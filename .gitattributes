@@ -1,0 +1,21 @@
+# Verified text inputs are checked out byte-identical (LF) on every platform and autocrlf setting.
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/COPYING text eol=lf
+/LICENSE text eol=lf
+/NOTICE.md text eol=lf
+/README.md text eol=lf
+/prepare.py text eol=lf
+/inputs.lock.json text eol=lf
+/value.patch text eol=lf
+/model_v1b.py text eol=lf
+/bench.py text eol=lf
+/v1b/Transform.java text eol=lf
+/v1b/common-model.patch text eol=lf
+/v1b/com/github/_1c_syntax/bsl/context/platform/Graph.java text eol=lf
+/v1b/com/github/_1c_syntax/bsl/context/platform/GraphOrderCheck.java text eol=lf
+/v1b/com/github/_1c_syntax/bsl/context/platform/PairBench.java text eol=lf
+/v1b/com/github/_1c_syntax/bsl/context/platform/PrelinkSnapshotCodec.java text eol=lf
+/v1b/com/github/_1c_syntax/bsl/context/platform/PrelinkSnapshotWire.java text eol=lf
+/results.csv text eol=lf
+/summarize.py text eol=lf

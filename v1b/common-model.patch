@@ -1,0 +1,164 @@
+--- value/PlatformContextGrabber.java
++++ lab/PlatformContextGrabber.java
+@@ -185,6 +185,10 @@
+         // Для en-HBK языковые конструкции не подмешиваем — он используется
+         // только для merger'а en-алиасов сигнатур/параметров.
+         var en = parseSingle(enHbk, List.of());
++        bindBilingual(ru, en, queryElements);
++    }
++
++    private void bindBilingual(ParsedHbk ru, ParsedHbk en, List<ContextQueryElement> queryElements) {
+         BilingualMerger.merge(ru.provider(), en.provider());
+ 
+         var ruQuery = new PlatformQueryContextProvider(
+@@ -208,6 +212,7 @@
+      * имена сматчиваются по позиции тегов в ru/en страницах.
+      */
+     private static List<Context> parseShlangIfPresent(Path shcntxHbk) {
++        benchEnterHbk();
+         var parent = shcntxHbk.getParent();
+         if (parent == null) {
+             return List.of();
+@@ -244,6 +249,7 @@
+      * обычным {@code ZipInputStream}, нужен brute-force-сканер PK-сигнатур.
+      */
+     private static List<ContextQueryElement> parseShqueryIfPresent(Path shcntxHbk) {
++        benchEnterHbk();
+         var parent = shcntxHbk.getParent();
+         if (parent == null) {
+             return List.of();
+@@ -275,6 +281,45 @@
+     }
+ 
+     private static ParsedHbk parseSingle(Path hbk, List<Context> extra) throws IOException {
++        return bindOne(benchParseSingle(hbk, extra));
++    }
++
++    private static ParsedHbk bindOne(BenchRaw raw) {
++        return new ParsedHbk(new PlatformContextProvider(new PlatformContextStorage(raw.contexts())), raw.tables());
++    }
++
++    // Lab-only parse boundary: all three HBK entry points are guarded, including hit/verify.
++    private static final boolean BENCH_NO_HBK = Boolean.getBoolean("bench.noHbk");
++    private static int benchEntries;
++
++    private static void benchEnterHbk() {
++        if (BENCH_NO_HBK) throw new AssertionError("HBK parser entered in hit/verify JVM");
++        benchEntries++;
++    }
++
++    public static int benchHbkEntries() {
++        return benchEntries;
++    }
++
++    public record BenchRaw(List<Context> contexts, List<ContextQueryTable> tables) {}
++    public record BenchInput(BenchRaw ru, BenchRaw en, List<ContextQueryElement> queryElements) {}
++
++    public static BenchInput benchParse(Path bin) throws IOException {
++        var ru = bin.resolve("shcntx_ru.hbk");
++        var lang = parseShlangIfPresent(ru);
++        var query = parseShqueryIfPresent(ru);
++        return new BenchInput(benchParseSingle(ru, lang),
++            benchParseSingle(bin.resolve("shcntx_root.hbk"), List.of()), query);
++    }
++
++    public static PlatformContextGrabber benchBind(BenchInput raw) {
++        var grabber = new PlatformContextGrabber(null, null);
++        grabber.bindBilingual(bindOne(raw.ru()), bindOne(raw.en()), raw.queryElements());
++        return grabber;
++    }
++
++    private static BenchRaw benchParseSingle(Path hbk, List<Context> extra) throws IOException {
++        benchEnterHbk();
+         var entities = HbkContainerExtractor.extractHbkEntities(hbk);
+         var pages = readFileStorageIntoMemory(entities.get("FileStorage"));
+         var tree = getTreeSyntaxHelper(entities.get("PackBlock"));
+@@ -282,13 +327,12 @@
+         var pageSource = new PageSource.InMemory(pages);
+         var treeParser = new HbkTreeParser(pageSource);
+         var contexts = treeParser.parse(tree, extra);
+-        var built = new PlatformContextProvider(new PlatformContextStorage(contexts));
+ 
+         // Карту байтов страниц больше не держим: после построения provider'а
+         // все нужные данные извлечены в Context-объекты. На реальном HBK это
+         // 50+ MB и сотни тысяч byte[] — освобождаем сразу.
+         pages.clear();
+-        return new ParsedHbk(built, treeParser.getQueryTables());
++        return new BenchRaw(contexts, treeParser.getQueryTables());
+     }
+ 
+     /**
+--- value/PlatformContextCollection.java
++++ lab/PlatformContextCollection.java
+@@ -184,4 +184,6 @@
+             }
+         }
+     }
++
++    List<String> rawCollectionElementTypes() { return rawCollectionElementTypes; }
+ }
+--- value/PlatformContextMethod.java
++++ lab/PlatformContextMethod.java
+@@ -124,4 +124,6 @@
+         }
+     }
+ 
++
++    List<String> rawReturnValues() { return rawReturnValues; }
+ }
+--- value/PlatformContextProperty.java
++++ lab/PlatformContextProperty.java
+@@ -115,4 +115,8 @@
+         }
+     }
+ 
++
++    List<String> rawTypes() { return rawTypes; }
++
++    List<String> rawCollectionElementTypes() { return rawCollectionElementTypes; }
+ }
+--- value/PlatformContextFormParameter.java
++++ lab/PlatformContextFormParameter.java
+@@ -94,4 +94,6 @@
+             }
+         }
+     }
++
++    List<String> rawTypes() { return rawTypes; }
+ }
+--- value/PlatformContextSignatureParameter.java
++++ lab/PlatformContextSignatureParameter.java
+@@ -73,4 +73,6 @@
+     }
+   }
+ 
++
++    List<String> rawTypes() { return rawTypes; }
+ }
+--- value/PlatformQueryTableField.java
++++ lab/PlatformQueryTableField.java
+@@ -90,4 +90,6 @@
+             }
+         }
+     }
++
++    List<String> rawTypes() { return rawTypes; }
+ }
+--- value/PlatformQueryTableParameter.java
++++ lab/PlatformQueryTableParameter.java
+@@ -89,4 +89,6 @@
+             }
+         }
+     }
++
++    List<String> rawTypes() { return rawTypes; }
+ }
+--- value/PlatformQueryParameter.java
++++ lab/PlatformQueryParameter.java
+@@ -55,4 +55,6 @@
+     public String toString() {
+         return position + ": " + description;
+     }
++
++    String rawDescriptionEn() { return descriptionEn; }
+ }

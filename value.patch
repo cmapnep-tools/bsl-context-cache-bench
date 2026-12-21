@@ -1,0 +1,92 @@
+diff --git a/src/main/java/com/github/_1c_syntax/bsl/context/platform/PlatformContextType.java b/src/main/java/com/github/_1c_syntax/bsl/context/platform/PlatformContextType.java
+index ccfccc7..eae564a 100644
+--- a/src/main/java/com/github/_1c_syntax/bsl/context/platform/PlatformContextType.java
++++ b/src/main/java/com/github/_1c_syntax/bsl/context/platform/PlatformContextType.java
+@@ -10,6 +10,8 @@ import com.github._1c_syntax.bsl.context.api.ContextName;
+ import com.github._1c_syntax.bsl.context.api.ContextProperty;
+ import com.github._1c_syntax.bsl.context.api.ContextType;
+ import lombok.Builder;
++import lombok.Value;
++import lombok.experimental.Accessors;
+ 
+ import java.util.List;
+ 
+@@ -27,22 +29,40 @@ import java.util.List;
+  * нему: имена для этого не годятся — ru-страница может указывать в скобках
+  * устаревший английский вариант.
+  */
+-@Builder
+-public record PlatformContextType(ContextName name, List<ContextMethod> methods, List<ContextConstructor> constructors,
+-                                  List<ContextEvent> events,
+-                                  List<ContextProperty> properties,
+-                                  List<ContextFormParameter> formParameters,
+-                                  String description,
+-                                  String notes,
+-                                  List<Availability> availabilities,
+-                                  String sinceVersion,
+-                                  String deprecatedSinceVersion,
+-                                  List<String> examples,
+-                                  List<String> seeAlso,
+-                                  List<String> recommendedReplacements,
+-                                  String pagePath) implements ContextType {
++@Value
++@Accessors(fluent = true)
++public class PlatformContextType implements ContextType {
+ 
+-    public PlatformContextType {
++    ContextName name;
++    List<ContextMethod> methods;
++    List<ContextConstructor> constructors;
++    List<ContextEvent> events;
++    List<ContextProperty> properties;
++    List<ContextFormParameter> formParameters;
++    String description;
++    String notes;
++    List<Availability> availabilities;
++    String sinceVersion;
++    String deprecatedSinceVersion;
++    List<String> examples;
++    List<String> seeAlso;
++    List<String> recommendedReplacements;
++    String pagePath;
++
++    @Builder
++    public PlatformContextType(ContextName name, List<ContextMethod> methods, List<ContextConstructor> constructors,
++                               List<ContextEvent> events,
++                               List<ContextProperty> properties,
++                               List<ContextFormParameter> formParameters,
++                               String description,
++                               String notes,
++                               List<Availability> availabilities,
++                               String sinceVersion,
++                               String deprecatedSinceVersion,
++                               List<String> examples,
++                               List<String> seeAlso,
++                               List<String> recommendedReplacements,
++                               String pagePath) {
+         // Билдер заполняет только то, что реально есть на странице типа,
+         // остальное Lombok передаёт сюда как null.
+         if (description == null) description = "";
+@@ -55,6 +75,22 @@ public record PlatformContextType(ContextName name, List<ContextMethod> methods,
+         if (seeAlso == null) seeAlso = List.of();
+         if (recommendedReplacements == null) recommendedReplacements = List.of();
+         if (pagePath == null) pagePath = "";
++
++        this.name = name;
++        this.methods = methods;
++        this.constructors = constructors;
++        this.events = events;
++        this.properties = properties;
++        this.formParameters = formParameters;
++        this.description = description;
++        this.notes = notes;
++        this.availabilities = availabilities;
++        this.sinceVersion = sinceVersion;
++        this.deprecatedSinceVersion = deprecatedSinceVersion;
++        this.examples = examples;
++        this.seeAlso = seeAlso;
++        this.recommendedReplacements = recommendedReplacements;
++        this.pagePath = pagePath;
+     }
+ 
+     @Override
