@@ -25,16 +25,30 @@ preparation output.
   26 model classes `Serializable` with UID 1; the harness under `v1b/` drives
   the paired runs and checks.
 
+## Extended flat stage (2026-12-22)
+
+- The extended stage adds a third strategy for the unmodified pinned 0.10.2
+  model with the original `PlatformContextType` record. `model_flat.py`
+  compiles that unmodified source set, and the lab-only harness under `flat/`
+  implements a flat binary snapshot codec using private reflection and Spring
+  Objenesis on JDK 25.0.2. `check_flat.py`, `bench3.py` and `summarize3.py`
+  drive its integrity audit, paired measurements and numeric validation. The
+  `linked` and `prelink` strategies continue to use the patched V1b model from
+  `value.patch` and `v1b/common-model.patch`.
+- The flat codec, its audit and its measurements are laboratory instruments
+  for trusted local runs, not production serialization or a format for
+  untrusted input.
+
 The date identifies this benchmark's modification notice, not an upstream
 release or change date. The upstream project is not represented as a sponsor
 or endorser of this benchmark.
 
 The repository does not ship an upstream source tree, built library, dependency
 JARs, platform/HBK data or unpublished local benchmark output. The repository
-does ship `results.csv`, a public numeric subset of the measured results; it
-differs from the unpublished local outputs (logs, snapshots, process metadata
-and other raw run artifacts), which must not be published as part of this
-repository. Any separate distribution of the modified library is
+does ship `results.csv` and `results3.csv`, public numeric subsets of the
+measured results; they differ from the unpublished local outputs (logs,
+snapshots, process metadata and other raw run artifacts), which must not be
+published as part of this repository. Any separate distribution of the modified library is
 subject to its LGPL obligations, including the applicable license texts and
 corresponding source. The unmodified Maven JARs fetched using `inputs.lock.json`
 retain their respective licenses and embedded notices.
