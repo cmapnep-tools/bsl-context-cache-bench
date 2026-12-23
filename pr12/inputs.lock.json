@@ -1,0 +1,50 @@
+{
+  "source": {
+    "commit": "b0b36842d399fe019ce1cc031db087e8a44aca85",
+    "tree": "c26f5559c6322ee0b5ccbac87972814ff5c9f08e",
+    "srcFiles": 154,
+    "productionJavaFiles": 84,
+    "manifestSha256": "1c9c58abfa83444c572ce396c1dc21de1252c38d6dffc8f871b92212ab5e01ed",
+    "lfManifestSha256": "317b5075a6eef8357acf7cc0f654f143966d7a146f08e12dc1bf03401fbe4880"
+  },
+  "runtime": [
+    { "gav": "io.github.1c-syntax:bsl-help-toc-parser:0.2.1", "file": "bsl-help-toc-parser-0.2.1.jar", "sha256": "7af832cea608dabd0ff0f39b7a4faac982f5429b1915db62e682c1d1f2e0d4a2" },
+    { "gav": "io.github.1c-syntax:antlr4:0.3.0", "file": "antlr4-0.3.0.jar", "sha256": "cf465c117a219d1d78f2fea20f34316f5a0b361585fbf55414578c3a92a242d1" },
+    { "gav": "io.github.1c-syntax:utils:0.6.3", "file": "utils-0.6.3.jar", "sha256": "c82dfbe0bd03f08ca3fe666cb0a5bd5d3be451e9a04bd61664844ebcbc3755c8" },
+    { "gav": "org.jspecify:jspecify:1.0.0", "file": "jspecify-1.0.0.jar", "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab" },
+    { "gav": "org.antlr:ST4:4.3.4", "file": "ST4-4.3.4.jar", "sha256": "f927ac384c46d749f8b5ec68972a53aed21e00313509299616edb73bfa15ff33" },
+    { "gav": "org.antlr:antlr-runtime:3.5.3", "file": "antlr-runtime-3.5.3.jar", "sha256": "68bf9f5a33dfcb34033495c587e6236bef4e37aa6612919f5b1e843b90669fb9" },
+    { "gav": "commons-io:commons-io:2.21.0", "file": "commons-io-2.21.0.jar", "sha256": "7d643a2afea8b058b762aa6fb90e5b256f6c729739f8b3784c3370ddc609e88d" },
+    { "gav": "org.abego.treelayout:org.abego.treelayout.core:1.0.3", "file": "org.abego.treelayout.core-1.0.3.jar", "sha256": "fa5e31395c39c2e7d46aca0f81f72060931607b2fa41bd36038eb2cb6fb93326" },
+    { "gav": "org.jsoup:jsoup:1.18.3", "file": "jsoup-1.18.3.jar", "sha256": "5be1ccd3228ae5fd6eed1bd6d827bac2bc65b91c20e9957d16ea65f739f15302" }
+  ],
+  "processor": {
+    "gav": "org.projectlombok:lombok:1.18.34",
+    "file": "lombok-1.18.34.jar",
+    "sha256": "c27d6b2aff56241d1b07fcbcc6b183709e6b432c80f7374eeb1d823e86d4b81a"
+  },
+  "clients": [
+    { "file": "Smoke.java", "sha256": "2350eef79c009f8e41b0c4a74a0ba6bcb399a1eae7d6b2759d86129c520ab0aa" },
+    { "file": "Probe.java", "sha256": "0115d3478203f9b792a2feaf390bd4672ab788a24dc85a6f8e27668eb6d05741" },
+    { "file": "Bench.java", "sha256": "bbf4c08b58ba33a1a50713daf122462213624cbfaa72e045aeaba4237fd0cca7" }
+  ],
+  "hbkVersion": "8.3.27.2342",
+  "hbk": [
+    { "file": "shcntx_ru.hbk", "sha256": "f8e853952e63c447e17e53c39a57f9690769a67198a888185bd7f0230f96e14b" },
+    { "file": "shcntx_root.hbk", "sha256": "800e7044715d2bf822b08e17e89c2571606fdb81f87216f06197a25de0a84b34" },
+    { "file": "shlang_ru.hbk", "sha256": "077c9b0a479394d7df39165e5f06e9223fa9fa9a69c0269c2bd00d93fdb1cb5e" },
+    { "file": "shlang_root.hbk", "sha256": "371a327532fed037e2107582bca466361d864ac7f0c01405a3127d14674f85a7" },
+    { "file": "shquery_ru.hbk", "sha256": "dab4df702bc093607c44de2e1046ee116af31ea15e67192a5eefb409f62ed5f2" },
+    { "file": "shquery_root.hbk", "sha256": "0d5b0a0bd990410cac911d24ede4512856ccc266e50153578f6b1cd18ab9036d" }
+  ],
+  "reference": {
+    "key": "e29c7f5d516486c14930c8df3b87dbc1bcbb8e5e64446e50c7b9696f3030c9c4",
+    "snapshotBytes": 32258262,
+    "snapshotSha256": "9a8c5b4cdca7fd327a4188217e0f95e318990847d3a0230e79b4e339644ab542"
+  },
+  "historicalCsv": [
+    { "file": "samples.csv", "sha256": "207546ab1a74e1f2e7f747fdac5e906e53796c4a03c8b69c24d15318b8024c0a" },
+    { "file": "summary.csv", "sha256": "c0e442b4f3d83268cef81c8a22f685d0b6b5d10e20cf6f49351b933ab5e8eb8c" },
+    { "file": "relative.csv", "sha256": "3e12efe5eea93832ada196bd13e144052f330f98df932e2f4337420088a8ac10" }
+  ]
+}

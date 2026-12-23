@@ -53,3 +53,16 @@
 !/bench3.py
 !/summarize3.py
 !/flat/FlatBench.java
+!/pr12/
+/pr12/*
+!/pr12/README.md
+!/pr12/inputs.lock.json
+!/pr12/run.ps1
+!/pr12/Smoke.java
+!/pr12/Probe.java
+!/pr12/Bench.java
+!/pr12/results/
+/pr12/results/*
+!/pr12/results/samples.csv
+!/pr12/results/summary.csv
+!/pr12/results/relative.csv

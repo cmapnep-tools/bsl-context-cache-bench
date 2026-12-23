@@ -35,3 +35,12 @@
 /bench3.py text eol=lf
 /summarize3.py text eol=lf
 /flat/FlatBench.java text eol=lf
+/pr12/README.md text eol=lf
+/pr12/inputs.lock.json text eol=lf
+/pr12/run.ps1 text eol=lf
+/pr12/Smoke.java text eol=lf
+/pr12/Probe.java text eol=lf
+/pr12/Bench.java text eol=lf
+/pr12/results/samples.csv -text whitespace=cr-at-eol
+/pr12/results/summary.csv -text whitespace=cr-at-eol
+/pr12/results/relative.csv -text whitespace=cr-at-eol

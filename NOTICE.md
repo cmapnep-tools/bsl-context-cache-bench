@@ -39,13 +39,24 @@ preparation output.
   for trusted local runs, not production serialization or a format for
   untrusted input.
 
-The date identifies this benchmark's modification notice, not an upstream
+## Separate API benchmark for issue #12
+
+- [`pr12/`](pr12/README.md) contains the local harness sources and the three
+  reviewed numeric CSVs from the original run for
+  [`bsl-context` issue #12](https://github.com/1c-syntax/bsl-context/issues/12).
+  Its lock pins a `bsl-context` commit and tree, separate from the v0.10.2
+  experiments above; the lock is not a source distribution or an upstream release.
+- The harness uses separately supplied platform HBK and Maven JARs. Neither
+  these inputs nor the generated snapshots and logs are distributed here.
+
+The dates identify this benchmark's modification notices, not an upstream
 release or change date. The upstream project is not represented as a sponsor
 or endorser of this benchmark.
 
 The repository does not ship an upstream source tree, built library, dependency
 JARs, platform/HBK data or unpublished local benchmark output. The repository
-does ship `results.csv` and `results3.csv`, public numeric subsets of the
+does ship `results.csv`, `results3.csv`, and the three `pr12/results/*.csv`,
+public numeric subsets of the
 measured results; they differ from the unpublished local outputs (logs,
 snapshots, process metadata and other raw run artifacts), which must not be
 published as part of this repository. Any separate distribution of the modified library is
